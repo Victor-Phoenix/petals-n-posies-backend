@@ -2,7 +2,6 @@ package com.victor.petalsnposies.controller;
 
 import java.util.List;
 
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -32,6 +31,11 @@ public class FlowerController {
 		return flowerService.saveFlower(flower);
 	}
 	
+	@PostMapping("/addAllFlowers")
+	public List<Flower> addAllFlowers(@RequestBody List<FlowerRequestDTO> flowers){
+		return flowerService.saveListFlower(flowers);
+		
+	}
 	@GetMapping("/getAll")
 	public List<FlowerResponseDTO> getAllFlower(){
 		return flowerService.getAllFlower();

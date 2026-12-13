@@ -44,13 +44,14 @@ public class FlowerService {
 		};
 	}
 	
-	private void validCategory(List<String> categories) {
+	private void validCategory(Set<String> categories) {
 		
 		for(String c: categories ) {
 			if(!VALID_CATEGORIES.contains(c)) {
 				   throw new RuntimeException("Invalid category: " + c);			}
 		}
 	}
+	
 	
 	private FlowerResponseDTO toResponseDTO(Flower flower) {
 		FlowerResponseDTO dto = new FlowerResponseDTO();
@@ -96,6 +97,13 @@ public class FlowerService {
 		return flower;
 	}
 	
+	public List<Flower> saveListFlower(List<FlowerRequestDTO> flower) {
+		List<Flower> entities = new ArrayList<>();
+		for (FlowerRequestDTO dto: flower) {
+			entities.add(toEntity(dto));
+		}
+		return flowerRepo.saveAll(entities);
+	}
 	
 	public Flower saveFlower(@RequestBody FlowerRequestDTO flower) {
 		

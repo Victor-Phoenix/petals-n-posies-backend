@@ -1,6 +1,7 @@
 package com.victor.petalsnposies.model;
 
 import java.util.List;
+import java.util.Set;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 
@@ -43,7 +44,8 @@ public class Flower {
 
 	
 	@ElementCollection
-	List<String> categories;
+	
+	Set<String> categories;
 	
 	public Variant findVariant(String variantType) {
 		 if (variants == null) {

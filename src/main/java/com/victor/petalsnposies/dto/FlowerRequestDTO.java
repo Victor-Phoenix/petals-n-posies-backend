@@ -1,6 +1,7 @@
 package com.victor.petalsnposies.dto;
 
 import java.util.List;
+import java.util.Set;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;
@@ -12,7 +13,7 @@ public class FlowerRequestDTO {
     private String name;
 
     private String sku;
-    private List<String> categories;
+    private Set<String> categories;
     private List<VariantRequestDTO> variants;
 }
 	
