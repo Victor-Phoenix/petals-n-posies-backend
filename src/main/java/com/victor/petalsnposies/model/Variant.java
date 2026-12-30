@@ -1,5 +1,7 @@
 package com.victor.petalsnposies.model;
 
+import java.math.BigDecimal;
+
 import com.fasterxml.jackson.annotation.JsonBackReference;
 
 import jakarta.persistence.Entity;
@@ -26,7 +28,7 @@ public class Variant {
 	private Long id;
 	
 	private String type;
-	private double price;
+	private BigDecimal price;
 	private String description;
 	private String imageUrl;
 	@ManyToOne

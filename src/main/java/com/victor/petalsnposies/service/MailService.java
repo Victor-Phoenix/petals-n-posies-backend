@@ -32,7 +32,7 @@ public class MailService {
 				
 		 	try {
 	            CreateEmailResponse data = resend.emails().send(params);
-	            System.out.println(data.getId());
+	     
 	        } catch (ResendException e) {
 	            e.printStackTrace();
 	        }

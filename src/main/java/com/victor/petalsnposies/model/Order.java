@@ -1,5 +1,6 @@
 package com.victor.petalsnposies.model;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonManagedReference;
@@ -30,7 +31,7 @@ public class Order {
 	private String customerName;
 
 	private String deliveryDate;
-	private Double totalPrice;
+	private BigDecimal totalPrice;
 	
 	@Enumerated(EnumType.STRING)
 	private OrderStatus orderStatus;

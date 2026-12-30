@@ -13,8 +13,8 @@ import com.microsoft.playwright.junit.Options;
 import com.microsoft.playwright.junit.OptionsFactory;
 import com.microsoft.playwright.junit.UsePlaywright;
 import com.microsoft.playwright.options.AriaRole;
-@UsePlaywright(BrowserContextPageTest.HeadedOptions.class)
-class BrowserContextPageTest {
+@UsePlaywright(CheckoutFlowTest.HeadedOptions.class)
+class CheckoutFlowTest {
 
     public static class HeadedOptions implements OptionsFactory {
         @Override
@@ -44,7 +44,7 @@ class BrowserContextPageTest {
     	assertThat(page).hasURL("http://localhost:5173/cart");
     	Locator checkoutBtn = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Checkout"));
     	checkoutBtn.click();
-//    	assertThat(page).hasURL(Pattern.compile("^https://checkout\\.stripe\\.com/g/pay/.*"));
+    	assertThat(page).hasURL(Pattern.compile("^https://checkout\\.stripe\\.com/g/pay/i.*"));
 //    	page.getByPlaceholder("you@example.com").fill("fakeemail@email.com");
     	FrameLocator stripeFrame = page.frameLocator("iframe[title='Secure embedded form frame']");
     	Locator emailInput = stripeFrame.locator("#linkAuthentication-emailInput");;  
@@ -63,6 +63,7 @@ class BrowserContextPageTest {
     	stripeFrame.locator("#payment-expiryInput").fill("11/66");
     	stripeFrame.locator("#payment-cvcInput").fill("555");
     	stripeFrame.locator("button[type='submit']").click();
-    	System.out.println("SADASDASD");
+    	assertThat(page).hasURL(Pattern.compile(".*/success\\?session_id=.*"));
     }
+   
 }

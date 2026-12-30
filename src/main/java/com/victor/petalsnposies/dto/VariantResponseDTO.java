@@ -1,5 +1,7 @@
 package com.victor.petalsnposies.dto;
 
+import java.math.BigDecimal;
+
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
@@ -7,7 +9,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 public class VariantResponseDTO {
 	private String type;
-	private double price;
+	private BigDecimal price;
 	private String description;
 	private String imageUrl;
 }

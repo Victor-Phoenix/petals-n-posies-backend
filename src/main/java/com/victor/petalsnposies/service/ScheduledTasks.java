@@ -10,6 +10,6 @@ public class ScheduledTasks {
 	
 	@Scheduled(cron="0 20 14 * * 0-6")
 	public void cleanOfRecords() {
-		System.out.println("Time for clean up");
+
 	}
 }

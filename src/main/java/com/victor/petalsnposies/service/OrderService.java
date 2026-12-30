@@ -1,6 +1,7 @@
 
 package com.victor.petalsnposies.service;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,6 +17,7 @@ import com.victor.petalsnposies.dto.OrderRequestDTO;
 import com.victor.petalsnposies.model.Flower;
 import com.victor.petalsnposies.model.Order;
 import com.victor.petalsnposies.model.OrderItem;
+import com.victor.petalsnposies.model.OrderStatus;
 import com.victor.petalsnposies.model.Variant;
 import com.victor.petalsnposies.repository.FlowerRepository;
 import com.victor.petalsnposies.repository.OrderRepository;
@@ -53,8 +55,7 @@ public class OrderService {
 						.setPriceData(
 								SessionCreateParams.LineItem.PriceData.builder()
 								.setCurrency("usd")
-								.setUnitAmount((long)(item.getUnitPrice() * 100))
-								// convert to cents
+								.setUnitAmount(item.getUnitPrice().multiply(BigDecimal.valueOf(100)).longValue())
 								.setProductData(
 										SessionCreateParams.LineItem.PriceData.ProductData.builder()
 										.setName(item.getFlowerName() + " - " + item.getVariantType())
@@ -77,21 +78,66 @@ public class OrderService {
 		}
 	}
 
+	public Order updateOrderStatus(Long id, String rawStatus) {
+	    Order order = orderRepository.findById(id)
+	            .orElseThrow(() -> new IllegalArgumentException("Order not found: " + id));
 
+	    if (rawStatus == null || rawStatus.isBlank()) {
+	        throw new IllegalArgumentException("Status is required");
+	    }
+
+	    OrderStatus targetStatus;
+	    try {
+	        targetStatus = OrderStatus.valueOf(rawStatus.trim().toUpperCase());
+	    } catch (IllegalArgumentException ex) {
+	        throw new IllegalArgumentException("Invalid order status: " + rawStatus);
+	    }
+
+	    OrderStatus currentStatus = order.getOrderStatus();
+	    if (currentStatus == null) {
+	        if (targetStatus != OrderStatus.PENDING) {
+	            throw new IllegalStateException("New order must start in PENDING status");
+	        }
+	    } else if (!isValidTransition(currentStatus, targetStatus)) {
+	        throw new IllegalStateException(
+	                "Invalid status transition from " + currentStatus + " to " + targetStatus
+	        );
+	    }
+
+	    order.setOrderStatus(targetStatus);
+	    return orderRepository.save(order);
+	}
+
+	private boolean isValidTransition(OrderStatus current, OrderStatus target) {
+	    if (current == target) {
+	        return true;
+	    }
+	    return switch (current) {
+	        case PENDING -> target == OrderStatus.OUT_FOR_DELIVERY;
+	        case OUT_FOR_DELIVERY -> target == OrderStatus.DELIVERED;
+	        case DELIVERED -> false;
+	    };
+	}
 	//Method used in Cart in frontend to create shippingOrder in Stripe checkout
 	public Order createOrder(OrderRequestDTO dto) {
+		if(dto == null) {
+			throw new NullPointerException();
+		}
 		Order order = new Order();
 		List<OrderItem> items = new ArrayList<>();
 
-		double total = 0;
+		BigDecimal total = BigDecimal.ZERO;
 
 		for(OrderItemRequestDTO item: dto.getItems()) {
 
 			Flower flower = flowerRepository.findById(item.getFlowerId()).orElseThrow();
 			Variant variant = flower.findVariant(item.getVariantType());
+			if(variant == null) {
+				throw new IllegalArgumentException();
+			}
 
-			double unitPrice =  variant.getPrice();
-			double lineTotal = unitPrice * item.getQuantity();
+			BigDecimal unitPrice =  variant.getPrice();
+			BigDecimal lineTotal = unitPrice.multiply(BigDecimal.valueOf(item.getQuantity())) ;
 
 			OrderItem orderItem = new OrderItem();
 			orderItem.setFlowerId(flower.getId());
@@ -104,7 +150,8 @@ public class OrderService {
 
 
 			items.add(orderItem);
-			total += lineTotal;
+			total = total.add(lineTotal);
+			
 		}
 
 		order.setOrderItems(items);
@@ -130,12 +177,11 @@ public class OrderService {
 	}
 
 
-
+	
 
 	public List<Order> getAllOrders() {
 		List<Order> result = orderRepository.findAll().stream().filter(element -> element.getPaymentStatus().equals("PAID")).toList() ;
 	
-		System.out.println("Test");
 		return result ;
 	}
 

@@ -1,5 +1,7 @@
 package com.victor.petalsnposies.model;
 
+import java.math.BigDecimal;
+
 import com.fasterxml.jackson.annotation.JsonBackReference;
 
 import jakarta.persistence.Entity;
@@ -22,9 +24,9 @@ public class OrderItem {
 	private Long flowerId;
 	private String flowerName;
 	private String variantType;
-	private Double unitPrice;
+	private BigDecimal unitPrice;
 	private Integer quantity;
-	private Double lineTotal;
+	private BigDecimal lineTotal;
 
 	@ManyToOne
 	@JsonBackReference

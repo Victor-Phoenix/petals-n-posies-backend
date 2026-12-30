@@ -1,11 +1,9 @@
 package com.victor.petalsnposies.controller;
 
 import java.util.List;
-import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -15,8 +13,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.victor.petalsnposies.dto.OrderRequestDTO;
+import com.victor.petalsnposies.dto.OrderStatusUpdateDTO;
 import com.victor.petalsnposies.model.Order;
-import com.victor.petalsnposies.model.OrderStatus;
 import com.victor.petalsnposies.service.OrderService;
 
 @RestController
@@ -54,12 +52,10 @@ public class OrderController {
 	}
 	
 	@PatchMapping("/setOrderStatus/{id}")
-	public ResponseEntity<Order> setOrderStatus(@PathVariable Long id, @RequestBody Map<String,String> body){
-		Order order = orderService.getOrder(id);
-		String status = body.get("status");
-		order.setOrderStatus(OrderStatus.valueOf(status));
-//		Create a save function in service to save object. 
-		Order saved = orderService.save(order);
-		return ResponseEntity.ok(saved);
+	public ResponseEntity<Order> setOrderStatus(
+	        @PathVariable Long id,
+	        @RequestBody OrderStatusUpdateDTO request) {
+	    Order saved = orderService.updateOrderStatus(id, request.getStatus());
+	    return ResponseEntity.ok(saved);
 	}
 }

@@ -19,7 +19,6 @@ public class EmailController {
 	@PostMapping("/sendEmail")
 	public EmailRequestDTO sendEmail( @RequestBody EmailRequestDTO request) {
 		
-		System.out.println(request);
 	
 		mailService.sendPlainText(request);
 		return request;

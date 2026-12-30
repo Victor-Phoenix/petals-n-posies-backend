@@ -30,7 +30,7 @@ public class StripeWebhookController {
     public ResponseEntity<String> handleWebhook(
             @RequestBody String payload,
             @RequestHeader("Stripe-Signature") String sigHeader) {
-    	System.out.println("WEBHOOK HIT");
+   
 
         Event event;
 
@@ -45,7 +45,7 @@ public class StripeWebhookController {
                     .getObject()
                     .orElse(null);
             Session.CollectedInformation collected = session.getCollectedInformation();
-            System.out.println("Webhook session ID: " + session.getId());	
+    
             Session.CustomerDetails customerDetails = session.getCustomerDetails();
             
             String customerName = customerDetails.getName();

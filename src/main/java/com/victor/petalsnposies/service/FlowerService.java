@@ -19,7 +19,7 @@ import com.victor.petalsnposies.repository.OrderRepository;
 @Service
 public class FlowerService {
 
-    private final OrderRepository orderRepository;
+
 	
 	private final FlowerRepository flowerRepo;
 	
@@ -31,7 +31,6 @@ public class FlowerService {
 	
 	public FlowerService (FlowerRepository flowerRepo, OrderRepository orderRepository) {
 		this.flowerRepo = flowerRepo;
-		this.orderRepository = orderRepository;
 	}
 	
 	
@@ -105,7 +104,7 @@ public class FlowerService {
 		return flowerRepo.saveAll(entities);
 	}
 	
-	public Flower saveFlower(@RequestBody FlowerRequestDTO flower) {
+	public Flower saveFlower( FlowerRequestDTO flower) {
 		
 
 	    return flowerRepo.save(toEntity(flower));
